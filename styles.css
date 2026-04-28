@@ -1,0 +1,619 @@
+/* Base Styles - Large, Accessible Fonts */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  background: #f0f4f8;
+  color: #1a1a1a;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header - Large and Clear */
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-subtitle {
+  margin: 8px 0 0 0;
+  font-size: 18px;
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+.user-session {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+#user-email-display {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-logout {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: #e74c3c;
+  color: #fff;
+}
+
+.btn-logout:hover {
+  background: #c0392b;
+}
+
+.auth-card {
+  max-width: 520px;
+  margin: 36px auto;
+}
+
+.home-card {
+  max-width: 520px;
+  margin: 36px auto;
+  text-align: center;
+}
+
+.home-card .btn-primary,
+.home-card .btn-secondary {
+  width: 100%;
+}
+
+.auth-subtitle {
+  margin: -8px 0 20px;
+  color: #5f6b7a;
+}
+
+.auth-notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.auth-notice.hidden {
+  display: none !important;
+}
+
+.auth-notice.show {
+  display: block !important;
+}
+
+.btn-secondary {
+  background: #667eea;
+  color: #fff;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-secondary:hover {
+  background: #5b6fe0;
+  transform: translateY(-2px);
+}
+
+/* Main Layout */
+main {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* Cards - Large, Clear, High Contrast */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 2px solid #e0e0e0;
+}
+
+.card h2 {
+  margin: 0 0 20px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 12px;
+}
+
+/* Form Styles - Large Inputs */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.optional {
+  font-size: 16px;
+  color: #7f8c8d;
+  font-weight: 400;
+}
+
+.large-input {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  border: 2px solid #bdc3c7;
+  border-radius: 8px;
+  transition: all 0.3s;
+  background: #fff;
+}
+
+.large-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.large-input::placeholder {
+  color: #95a5a6;
+  font-size: 16px;
+}
+
+/* Time Slots - Large and Clear */
+.time-slot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 2px solid #dee2e6;
+  flex-wrap: wrap;
+}
+
+.time-slot input[type="number"] {
+  width: 90px;
+  padding: 14px;
+  border: 2px solid #bdc3c7;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  background: white;
+}
+
+.time-slot input[type="number"]:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+.time-slot span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.time-slot select {
+  padding: 14px 16px;
+  border: 3px solid #667eea !important;
+  border-radius: 8px;
+  background: white !important;
+  font-size: 18px;
+  font-weight: 700 !important;
+  cursor: pointer;
+  min-width: 160px;
+  color: #2c3e50 !important;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+}
+
+.time-slot select:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.time-slot button {
+  background: #e74c3c;
+  color: white;
+  padding: 12px 20px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 48px;
+  transition: all 0.3s;
+}
+
+.time-slot button:hover {
+  background: #c0392b;
+  transform: scale(1.05);
+}
+
+/* Buttons - Large Touch Targets */
+button {
+  padding: 16px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s;
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  width: 100%;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-add-time {
+  background: #27ae60;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.btn-add-time:hover {
+  background: #229954;
+  transform: translateY(-2px);
+}
+
+.btn-notify {
+  background: #f39c12;
+  color: white;
+  width: 100%;
+  max-width: 400px;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.btn-notify:hover {
+  background: #e67e22;
+  transform: translateY(-2px);
+}
+
+/* Checkbox - Large */
+.checkbox-group {
+  margin: 24px 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.checkbox-label:hover {
+  background: #f8f9fa;
+}
+
+.large-checkbox {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+/* Dose Cards - Large and Clear */
+.dose-list {
+  min-height: 100px;
+}
+
+.dose-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #dee2e6;
+  transition: all 0.3s;
+}
+
+.dose-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.dose-info {
+  flex: 1;
+}
+
+.dose-info .medicine-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.dose-info .medicine-dosage {
+  font-size: 18px;
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+
+.dose-info .dose-time {
+  font-size: 20px;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 12px;
+}
+
+.dose-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dose-actions button {
+  flex: 1;
+  min-width: 100px;
+  font-size: 16px;
+  padding: 14px 20px;
+  min-height: 52px;
+  font-weight: 600;
+}
+
+.btn-taken {
+  background: #27ae60;
+  color: white;
+}
+
+.btn-taken:hover {
+  background: #229954;
+}
+
+.btn-snooze {
+  background: #f39c12;
+  color: white;
+}
+
+.btn-snooze:hover {
+  background: #e67e22;
+}
+
+.btn-skip {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-skip:hover {
+  background: #c0392b;
+}
+
+/* Status Badges - Large and Colorful */
+.badge {
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-Pending {
+  background: #3498db;
+  color: white;
+}
+
+.status-Taken {
+  background: #27ae60;
+  color: white;
+}
+
+.status-Snoozed {
+  background: #f39c12;
+  color: white;
+}
+
+.status-Skipped {
+  background: #e67e22;
+  color: white;
+}
+
+.status-Missed {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Weekly Progress - Large and Clear */
+.weekly-list {
+  margin-top: 16px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.progress-date {
+  width: 100px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 24px;
+  background: #e0e0e0;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #bdc3c7;
+}
+
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+  border-radius: 12px;
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.progress-percent {
+  width: 60px;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* Footer */
+footer {
+  padding: 24px 20px;
+  text-align: center;
+  background: #2c3e50;
+  color: white;
+  margin-top: 40px;
+}
+
+.footer-note {
+  font-size: 16px;
+  margin-top: 12px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7f8c8d;
+  font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  
+  header h1 {
+    font-size: 28px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .card h2 {
+    font-size: 22px;
+  }
+  
+  main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  
+  .time-slot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .time-slot input[type="number"],
+  .time-slot select {
+    width: 100%;
+  }
+  
+  .dose-actions {
+    flex-direction: column;
+  }
+  
+  .dose-actions button {
+    width: 100%;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .card {
+    border: 3px solid #000;
+  }
+  
+  .large-input {
+    border: 3px solid #000;
+  }
+  
+  button {
+    border: 3px solid #000;
+  }
+}
+
+/* Focus Visible for Keyboard Navigation */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid #667eea;
+  outline-offset: 2px;
+}

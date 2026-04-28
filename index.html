@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>CAREBUDDY - Medicine Reminder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>💊 CAREBUDDY</h1>
+    <p class="header-subtitle">Your trusted medicine reminder companion</p>
+    <div id="user-session" class="user-session hidden">
+      <span id="user-email-display"></span>
+      <button id="logout-btn" type="button" class="btn-logout">Logout</button>
+    </div>
+  </header>
+
+  <main id="home-shell">
+    <section class="card home-card">
+      <h2>🏠 Welcome to CAREBUDDY</h2>
+      <p class="auth-subtitle">Track medicines easily. Start by choosing one option below.</p>
+      <button type="button" id="home-login-btn" class="btn-primary">Sign In</button>
+      <button type="button" id="home-signup-btn" class="btn-secondary">Sign Up</button>
+    </section>
+  </main>
+
+  <main id="auth-shell" class="hidden">
+    <section class="card auth-card">
+      <div id="auth-mode-login">
+        <h2>🔐 User Login</h2>
+        <p class="auth-subtitle">Sign in to manage your medicine reminders.</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-identifier" class="form-label">Email or Mobile Number</label>
+            <input id="login-identifier" type="text" inputmode="email" placeholder="you@example.com or 9876543210" required class="large-input">
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input id="login-password" type="password" placeholder="Enter your password" required class="large-input">
+          </div>
+
+          <button type="submit" class="btn-primary">Login</button>
+          <button type="button" id="to-signup-btn" class="btn-secondary">Create new account</button>
+        </form>
+      </div>
+
+      <div id="auth-mode-signup" class="hidden">
+        <h2>✨ Create Account</h2>
+        <p class="auth-subtitle">Your password will be stored on this device.</p>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-identifier" class="form-label">Email or Mobile Number</label>
+            <input id="signup-identifier" type="text" inputmode="email" placeholder="you@example.com or 9876543210" required class="large-input">
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password" class="form-label">Password</label>
+            <input id="signup-password" type="password" placeholder="Create a password" required class="large-input">
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password-confirm" class="form-label">Confirm Password</label>
+            <input id="signup-password-confirm" type="password" placeholder="Re-enter password" required class="large-input">
+          </div>
+
+          <button type="submit" class="btn-primary">Create account</button>
+          <button type="button" id="to-login-btn" class="btn-secondary">Back to login</button>
+        </form>
+      </div>
+
+      <div id="auth-notice" class="auth-notice hidden"></div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="hidden">
+    <main>
+      <section class="card add-medicine-card">
+        <h2>➕ Add New Medicine</h2>
+        <form id="med-form">
+          <div class="form-group">
+            <label for="med-name" class="form-label">Medicine Name</label>
+            <input id="med-name" type="text" placeholder="e.g., Aspirin, Vitamin D" required class="large-input">
+          </div>
+          
+          <div class="form-group">
+            <label for="med-dosage" class="form-label">Dosage Amount</label>
+            <input id="med-dosage" type="text" placeholder="e.g., 500mg, 1 tablet" required class="large-input">
+          </div>
+          
+          <div class="form-group">
+            <label for="med-start" class="form-label">Start Date</label>
+            <input id="med-start" type="date" required class="large-input">
+          </div>
+          
+          <div class="form-group">
+            <label for="med-end" class="form-label">End Date <span class="optional">(Optional)</span></label>
+            <input id="med-end" type="date" class="large-input">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Reminder Times</label>
+            <div id="time-slots-container"></div>
+            <button type="button" id="add-time-slot" class="btn-add-time">➕ Add Another Time</button>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <label for="med-voice" class="checkbox-label">
+              <input type="checkbox" id="med-voice" class="large-checkbox">
+              <span>🔊 Enable voice alert (speaks reminder)</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn-primary btn-save">💾 Save Medicine</button>
+        </form>
+      </section>
+
+      <section class="card today-card">
+        <h2>📅 Today's Medicines</h2>
+        <div id="today-list" class="dose-list"></div>
+      </section>
+
+      <section class="card weekly-card">
+        <h2>📊 This Week's Progress</h2>
+        <div id="weekly-list" class="weekly-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="notify-permission" class="btn-notify">🔔 Enable Notifications</button>
+      <p class="footer-note">Allow notifications to receive reminders even when app is closed</p>
+    </footer>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

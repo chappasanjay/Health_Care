@@ -1,0 +1,10 @@
+{
+  "name": "carebuddy",
+  "short_name": "carebuddy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#3f51b5",
+  "icons": []
+}
+
